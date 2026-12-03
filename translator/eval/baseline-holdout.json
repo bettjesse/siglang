@@ -2,10 +2,10 @@
   "model": "gpt-4.1-mini",
   "overall": {
     "cases": 44,
-    "exact_gloss": 0.9545454545454546,
-    "exact_full": 0.9545454545454546,
-    "gloss_sim": 0.9867424242424242,
-    "nmm_acc": 0.9867424242424242
+    "exact_gloss": 1.0,
+    "exact_full": 1.0,
+    "gloss_sim": 1.0,
+    "nmm_acc": 1.0
   },
   "results": [
     {
@@ -517,13 +517,13 @@
       ],
       "text": "Do you want to come?",
       "expected": "YOU[brow-up] WANT[brow-up] COME[brow-up]",
-      "got": "YOU[brow-up] WANT[brow-up] GO[brow-up]",
+      "got": "YOU[brow-up] WANT[brow-up] COME[brow-up]",
       "error": null,
       "score": {
-        "exact_gloss": false,
-        "exact_full": false,
-        "gloss_sim": 0.6666666666666666,
-        "nmm_acc": 0.6666666666666666
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
       }
     },
     {
@@ -613,13 +613,13 @@
       ],
       "text": "Yesterday I came home",
       "expected": "YESTERDAY ME COME HOME",
-      "got": "YESTERDAY ME GO HOME",
+      "got": "YESTERDAY ME COME HOME",
       "error": null,
       "score": {
-        "exact_gloss": false,
-        "exact_full": false,
-        "gloss_sim": 0.75,
-        "nmm_acc": 0.75
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
       }
     },
     {

@@ -2,10 +2,10 @@
   "model": "gpt-4.1-mini",
   "overall": {
     "cases": 167,
-    "exact_gloss": 0.9700598802395209,
-    "exact_full": 0.9700598802395209,
-    "gloss_sim": 0.9874679213002565,
-    "nmm_acc": 0.9868263473053893
+    "exact_gloss": 0.9880239520958084,
+    "exact_full": 0.9880239520958084,
+    "gloss_sim": 0.9965069860279441,
+    "nmm_acc": 0.9965069860279441
   },
   "results": [
     {
@@ -441,13 +441,13 @@
       ],
       "text": "I don't love school",
       "expected": "ME LOVE NOT[head-shake] SCHOOL",
-      "got": "ME LOVE NOT[head-shake] SCHOOL",
+      "got": "ME LOVE SCHOOL NOT[head-shake]",
       "error": null,
       "score": {
-        "exact_gloss": true,
-        "exact_full": true,
-        "gloss_sim": 1.0,
-        "nmm_acc": 1.0
+        "exact_gloss": false,
+        "exact_full": false,
+        "gloss_sim": 0.75,
+        "nmm_acc": 0.75
       }
     },
     {
@@ -636,13 +636,13 @@
       ],
       "text": "Goodbye",
       "expected": "GOODBYE",
-      "got": "(none)",
+      "got": "GOODBYE",
       "error": null,
       "score": {
-        "exact_gloss": false,
-        "exact_full": false,
-        "gloss_sim": 0.0,
-        "nmm_acc": 0.0
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
       }
     },
     {
@@ -652,13 +652,13 @@
       ],
       "text": "Welcome, my friend",
       "expected": "WELCOME MY FRIEND",
-      "got": "WELCOME MY FRIEND",
+      "got": "MY FRIEND WELCOME",
       "error": null,
       "score": {
-        "exact_gloss": true,
-        "exact_full": true,
-        "gloss_sim": 1.0,
-        "nmm_acc": 1.0
+        "exact_gloss": false,
+        "exact_full": false,
+        "gloss_sim": 0.6666666666666666,
+        "nmm_acc": 0.6666666666666666
       }
     },
     {
@@ -1190,13 +1190,13 @@
       ],
       "text": "I am sorry, my friend",
       "expected": "ME SORRY MY FRIEND",
-      "got": "SORRY MY FRIEND",
+      "got": "ME SORRY MY FRIEND",
       "error": null,
       "score": {
-        "exact_gloss": false,
-        "exact_full": false,
-        "gloss_sim": 0.8571428571428571,
-        "nmm_acc": 0.75
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
       }
     },
     {
@@ -1462,13 +1462,13 @@
       ],
       "text": "Tonight I will come home",
       "expected": "TONIGHT ME COME HOME",
-      "got": "TONIGHT ME GO HOME",
+      "got": "TONIGHT ME COME HOME",
       "error": null,
       "score": {
-        "exact_gloss": false,
-        "exact_full": false,
-        "gloss_sim": 0.75,
-        "nmm_acc": 0.75
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
       }
     },
     {
@@ -2025,13 +2025,13 @@
       ],
       "text": "Are you coming?",
       "expected": "YOU[brow-up] COME[brow-up]",
-      "got": "YOU[brow-up] GO[brow-up]",
+      "got": "YOU[brow-up] COME[brow-up]",
       "error": null,
       "score": {
-        "exact_gloss": false,
-        "exact_full": false,
-        "gloss_sim": 0.5,
-        "nmm_acc": 0.5
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
       }
     },
     {
@@ -2480,13 +2480,13 @@
       ],
       "text": "I am sorry. I don't understand.",
       "expected": "ME SORRY ME UNDERSTAND NOT[head-shake]",
-      "got": "SORRY ME ME UNDERSTAND NOT[head-shake]",
+      "got": "ME SORRY ME UNDERSTAND NOT[head-shake]",
       "error": null,
       "score": {
-        "exact_gloss": false,
-        "exact_full": false,
-        "gloss_sim": 0.8,
-        "nmm_acc": 0.8
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
       }
     },
     {

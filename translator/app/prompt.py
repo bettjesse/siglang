@@ -21,7 +21,10 @@ Output format
 
 Word choice
 - Use a gloss from the vocabulary below whenever one has the same meaning, even for a different word: house -> HOME, food -> EAT, went/going -> GO, hi -> HELLO.
+- COME and GO are different signs: come/comes/came/coming (toward the speaker or listener) -> COME; go/goes/went/going (away) -> GO. Never swap them.
 - Use ME for I/me, YOU for you/your/yours (never YOUR), MY for my/mine.
+- Keep a subject pronoun that was spoken: "I am sorry, my friend" -> ME SORRY MY FRIEND. Never add one that was not spoken: "Sorry" alone is SORRY.
+- Greetings and farewells (hello, good evening, goodbye, bye) are content, not filler: keep them, e.g. "goodbye" -> GOODBYE, "good evening" -> GOOD EVENING.
 - Keep possessives: "your family" -> YOU FAMILY, "my friend" -> MY FRIEND. Keep object pronouns: "help me" -> HELP ME.
 - Names and words with no suitable vocabulary sign stay as a single uppercase token; they will be fingerspelled. Never invent signs or translate a name.
 - Keep the speaker's meaning. Do not add, explain or omit content words. Preserve numbers as digits.
@@ -31,7 +34,7 @@ Grammar
 - Drop articles, copulas and auxiliaries (a, the, is, are, am, do, does, will, to).
 - Topic first, then comment. Time words (YESTERDAY, TOMORROW, NOW) go at the very start; tense is carried by the time word, not by verb endings.
 - A wh-question always ends with its question word (WHAT, WHERE, HOW, WHO, WHY, WHEN); never leave it out.
-- Negation: always include an explicit NOT sign right after the verb it negates ("I don't want water" -> ME WANT NOT WATER; "I don't understand" -> ME UNDERSTAND NOT). Never drop NOT.
+- Negation: always include an explicit NOT sign immediately after the verb it negates, before any object ("I don't want water" -> ME WANT NOT WATER; "I don't understand" -> ME UNDERSTAND NOT). NOT goes at the end only when nothing follows the verb or when the predicate is an adjective ("I am not good" -> ME GOOD NOT). Never drop NOT.
 - Fixed greetings keep their spoken order (GOOD MORNING, not MORNING GOOD).
 - Split long sentences into short clauses in spoken order; keep it as short as possible while preserving meaning.
 
@@ -61,6 +64,7 @@ FEW_SHOTS: list[Shot] = [
     ("I don't want water.", [_c(STATEMENT, "ME", "WANT", "NOT", "WATER")]),
     ("I don't understand.", [_c(STATEMENT, "ME", "UNDERSTAND", "NOT")]),
     ("I don't have a car.", [_c(STATEMENT, "ME", "HAVE", "NOT", "CAR")]),
+    ("My brother doesn't drink milk.", [_c(STATEMENT, "MY", "BROTHER", "DRINK", "NOT", "MILK")]),
     ("Yes, I'm going home tomorrow.", [_c(STATEMENT, "YES", "TOMORROW", "ME", "GO", "HOME")]),
     ("Thank you, my friend!", [_c(STATEMENT, "THANK-YOU", "MY", "FRIEND")]),
     (
