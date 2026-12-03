@@ -1,11 +1,11 @@
 {
   "model": "gpt-4.1-mini",
   "overall": {
-    "cases": 33,
-    "exact_gloss": 1.0,
-    "exact_full": 1.0,
-    "gloss_sim": 1.0,
-    "nmm_acc": 1.0
+    "cases": 167,
+    "exact_gloss": 0.9700598802395209,
+    "exact_full": 0.9700598802395209,
+    "gloss_sim": 0.9874679213002565,
+    "nmm_acc": 0.9868263473053893
   },
   "results": [
     {
@@ -541,6 +541,2216 @@
       "text": "hmm",
       "expected": "(none)",
       "got": "(none)",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "empty-um",
+      "tags": [
+        "empty"
+      ],
+      "text": "um",
+      "expected": "(none)",
+      "got": "(none)",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "empty-ah",
+      "tags": [
+        "empty"
+      ],
+      "text": "ah",
+      "expected": "(none)",
+      "got": "(none)",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "empty-er-um",
+      "tags": [
+        "empty"
+      ],
+      "text": "er, um",
+      "expected": "(none)",
+      "got": "(none)",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "greet-evening",
+      "tags": [
+        "greeting"
+      ],
+      "text": "Good evening",
+      "expected": "GOOD EVENING",
+      "got": "GOOD EVENING",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "greet-night",
+      "tags": [
+        "greeting"
+      ],
+      "text": "Good night",
+      "expected": "GOOD NIGHT",
+      "got": "GOOD NIGHT",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "greet-goodbye",
+      "tags": [
+        "greeting"
+      ],
+      "text": "Goodbye",
+      "expected": "GOODBYE",
+      "got": "(none)",
+      "error": null,
+      "score": {
+        "exact_gloss": false,
+        "exact_full": false,
+        "gloss_sim": 0.0,
+        "nmm_acc": 0.0
+      }
+    },
+    {
+      "id": "greet-welcome",
+      "tags": [
+        "greeting"
+      ],
+      "text": "Welcome, my friend",
+      "expected": "WELCOME MY FRIEND",
+      "got": "WELCOME MY FRIEND",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "greet-afternoon",
+      "tags": [
+        "greeting"
+      ],
+      "text": "Good afternoon, teacher",
+      "expected": "GOOD AFTERNOON TEACHER",
+      "got": "GOOD AFTERNOON TEACHER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "greet-hi-thanks",
+      "tags": [
+        "greeting",
+        "vocab"
+      ],
+      "text": "Hi, thank you",
+      "expected": "HELLO THANK-YOU",
+      "got": "HELLO THANK-YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "greet-thanks-teacher",
+      "tags": [
+        "greeting"
+      ],
+      "text": "Thank you, teacher",
+      "expected": "THANK-YOU TEACHER",
+      "got": "THANK-YOU TEACHER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-hello-kevin",
+      "tags": [
+        "name",
+        "greeting"
+      ],
+      "text": "Hello, Kevin",
+      "expected": "HELLO KEVIN",
+      "got": "HELLO KEVIN",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-thanks-john",
+      "tags": [
+        "name",
+        "greeting"
+      ],
+      "text": "Thank you, John",
+      "expected": "THANK-YOU JOHN",
+      "got": "THANK-YOU JOHN",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-help-mary",
+      "tags": [
+        "name"
+      ],
+      "text": "Help me, Mary",
+      "expected": "HELP ME MARY",
+      "got": "HELP ME MARY",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-intro-john",
+      "tags": [
+        "name"
+      ],
+      "text": "My name is John",
+      "expected": "MY NAME JOHN",
+      "got": "MY NAME JOHN",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-mary-deaf",
+      "tags": [
+        "name"
+      ],
+      "text": "Mary is deaf",
+      "expected": "MARY DEAF",
+      "got": "MARY DEAF",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-love-nairobi",
+      "tags": [
+        "name"
+      ],
+      "text": "I love Nairobi",
+      "expected": "ME LOVE NAIROBI",
+      "got": "ME LOVE NAIROBI",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-go-mombasa",
+      "tags": [
+        "name"
+      ],
+      "text": "I go to Mombasa",
+      "expected": "ME GO MOMBASA",
+      "got": "ME GO MOMBASA",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-where-brian",
+      "tags": [
+        "name",
+        "question",
+        "wh"
+      ],
+      "text": "Where is Brian?",
+      "expected": "BRIAN[brow-down] WHERE[brow-down]",
+      "got": "BRIAN[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-who-mary",
+      "tags": [
+        "name",
+        "question",
+        "wh"
+      ],
+      "text": "Who is Mary?",
+      "expected": "MARY[brow-down] WHO[brow-down]",
+      "got": "MARY[brow-down] WHO[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "name-yn-mary",
+      "tags": [
+        "name",
+        "question",
+        "yn"
+      ],
+      "text": "Is Mary your friend?",
+      "expected": "MARY[brow-up] YOU[brow-up] FRIEND[brow-up]",
+      "got": "MARY[brow-up] YOU[brow-up] FRIEND[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-love-mother",
+      "tags": [
+        "statement"
+      ],
+      "text": "I love my mother",
+      "expected": "ME LOVE MY MOTHER",
+      "got": "ME LOVE MY MOTHER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-father-home",
+      "tags": [
+        "statement"
+      ],
+      "text": "My father is home",
+      "expected": "MY FATHER HOME",
+      "got": "MY FATHER HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-food-good",
+      "tags": [
+        "statement",
+        "vocab"
+      ],
+      "text": "The food is good",
+      "expected": "EAT GOOD",
+      "got": "EAT GOOD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-water-bad",
+      "tags": [
+        "statement"
+      ],
+      "text": "The water is bad",
+      "expected": "WATER BAD",
+      "got": "WATER BAD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-school-good",
+      "tags": [
+        "statement"
+      ],
+      "text": "My school is good",
+      "expected": "MY SCHOOL GOOD",
+      "got": "MY SCHOOL GOOD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-family-good",
+      "tags": [
+        "statement"
+      ],
+      "text": "My family is good",
+      "expected": "MY FAMILY GOOD",
+      "got": "MY FAMILY GOOD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-understand-you",
+      "tags": [
+        "statement"
+      ],
+      "text": "I understand you",
+      "expected": "ME UNDERSTAND YOU",
+      "got": "ME UNDERSTAND YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-help-friend",
+      "tags": [
+        "statement"
+      ],
+      "text": "I help my friend",
+      "expected": "ME HELP MY FRIEND",
+      "got": "ME HELP MY FRIEND",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-you-help-me",
+      "tags": [
+        "statement"
+      ],
+      "text": "You help me",
+      "expected": "YOU HELP ME",
+      "got": "YOU HELP ME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-want-water",
+      "tags": [
+        "statement"
+      ],
+      "text": "I want water",
+      "expected": "ME WANT WATER",
+      "got": "ME WANT WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-want-eat",
+      "tags": [
+        "statement"
+      ],
+      "text": "I want to eat",
+      "expected": "ME WANT EAT",
+      "got": "ME WANT EAT",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-love-you",
+      "tags": [
+        "statement"
+      ],
+      "text": "I love you",
+      "expected": "ME LOVE YOU",
+      "got": "ME LOVE YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-you-my-friend",
+      "tags": [
+        "statement"
+      ],
+      "text": "You are my friend",
+      "expected": "YOU MY FRIEND",
+      "got": "YOU MY FRIEND",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-deaf",
+      "tags": [
+        "statement"
+      ],
+      "text": "I am deaf",
+      "expected": "ME DEAF",
+      "got": "ME DEAF",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-good",
+      "tags": [
+        "statement"
+      ],
+      "text": "I am good",
+      "expected": "ME GOOD",
+      "got": "ME GOOD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-come-here",
+      "tags": [
+        "statement"
+      ],
+      "text": "Come here",
+      "expected": "COME HERE",
+      "got": "COME HERE",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-please-go-home",
+      "tags": [
+        "statement"
+      ],
+      "text": "Please go home",
+      "expected": "PLEASE GO HOME",
+      "got": "PLEASE GO HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-please-drink",
+      "tags": [
+        "statement"
+      ],
+      "text": "Please drink water",
+      "expected": "PLEASE DRINK WATER",
+      "got": "PLEASE DRINK WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-please-eat",
+      "tags": [
+        "statement"
+      ],
+      "text": "Please eat",
+      "expected": "PLEASE EAT",
+      "got": "PLEASE EAT",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-sorry-friend",
+      "tags": [
+        "statement"
+      ],
+      "text": "I am sorry, my friend",
+      "expected": "ME SORRY MY FRIEND",
+      "got": "SORRY MY FRIEND",
+      "error": null,
+      "score": {
+        "exact_gloss": false,
+        "exact_full": false,
+        "gloss_sim": 0.8571428571428571,
+        "nmm_acc": 0.75
+      }
+    },
+    {
+      "id": "stmt-go-school",
+      "tags": [
+        "statement"
+      ],
+      "text": "I go to school",
+      "expected": "ME GO SCHOOL",
+      "got": "ME GO SCHOOL",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-love-school",
+      "tags": [
+        "statement"
+      ],
+      "text": "I love school",
+      "expected": "ME LOVE SCHOOL",
+      "got": "ME LOVE SCHOOL",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-love-your-family",
+      "tags": [
+        "statement"
+      ],
+      "text": "You love your family",
+      "expected": "YOU LOVE YOU FAMILY",
+      "got": "YOU LOVE YOU FAMILY",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "stmt-your-friend-deaf",
+      "tags": [
+        "statement"
+      ],
+      "text": "Your friend is deaf",
+      "expected": "YOU FRIEND DEAF",
+      "got": "YOU FRIEND DEAF",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "vocab-house-come",
+      "tags": [
+        "vocab"
+      ],
+      "text": "Come to my house",
+      "expected": "COME MY HOME",
+      "got": "COME MY HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "vocab-house-good",
+      "tags": [
+        "vocab"
+      ],
+      "text": "My house is good",
+      "expected": "MY HOME GOOD",
+      "got": "MY HOME GOOD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "vocab-went-home",
+      "tags": [
+        "vocab"
+      ],
+      "text": "I went home",
+      "expected": "ME GO HOME",
+      "got": "ME GO HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "vocab-food-bad",
+      "tags": [
+        "vocab"
+      ],
+      "text": "The food is bad",
+      "expected": "EAT BAD",
+      "got": "EAT BAD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-eat",
+      "tags": [
+        "time"
+      ],
+      "text": "Tomorrow I will eat",
+      "expected": "TOMORROW ME EAT",
+      "got": "TOMORROW ME EAT",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-yesterday-school",
+      "tags": [
+        "time"
+      ],
+      "text": "Yesterday I went to school",
+      "expected": "YESTERDAY ME GO SCHOOL",
+      "got": "YESTERDAY ME GO SCHOOL",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-now-water",
+      "tags": [
+        "time"
+      ],
+      "text": "Now I want water",
+      "expected": "NOW ME WANT WATER",
+      "got": "NOW ME WANT WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-friend-come",
+      "tags": [
+        "time"
+      ],
+      "text": "Tomorrow my friend will come",
+      "expected": "TOMORROW MY FRIEND COME",
+      "got": "TOMORROW MY FRIEND COME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-family-went",
+      "tags": [
+        "time"
+      ],
+      "text": "Yesterday my family went home",
+      "expected": "YESTERDAY MY FAMILY GO HOME",
+      "got": "YESTERDAY MY FAMILY GO HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-go-now",
+      "tags": [
+        "time"
+      ],
+      "text": "I am going home now",
+      "expected": "NOW ME GO HOME",
+      "got": "NOW ME GO HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-go-tomorrow",
+      "tags": [
+        "time"
+      ],
+      "text": "I will go home tomorrow",
+      "expected": "TOMORROW ME GO HOME",
+      "got": "TOMORROW ME GO HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-today-love",
+      "tags": [
+        "time"
+      ],
+      "text": "Today I love school",
+      "expected": "TODAY ME LOVE SCHOOL",
+      "got": "TODAY ME LOVE SCHOOL",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "time-tonight",
+      "tags": [
+        "time"
+      ],
+      "text": "Tonight I will come home",
+      "expected": "TONIGHT ME COME HOME",
+      "got": "TONIGHT ME GO HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": false,
+        "exact_full": false,
+        "gloss_sim": 0.75,
+        "nmm_acc": 0.75
+      }
+    },
+    {
+      "id": "time-drank",
+      "tags": [
+        "time"
+      ],
+      "text": "Yesterday I drank water",
+      "expected": "YESTERDAY ME DRINK WATER",
+      "got": "YESTERDAY ME DRINK WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-when-come",
+      "tags": [
+        "question",
+        "wh",
+        "time"
+      ],
+      "text": "When will you come?",
+      "expected": "YOU[brow-down] COME[brow-down] WHEN[brow-down]",
+      "got": "YOU[brow-down] COME[brow-down] WHEN[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-when-home",
+      "tags": [
+        "question",
+        "wh",
+        "time"
+      ],
+      "text": "When do you go home?",
+      "expected": "YOU[brow-down] GO[brow-down] HOME[brow-down] WHEN[brow-down]",
+      "got": "YOU[brow-down] GO[brow-down] HOME[brow-down] WHEN[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-where-school",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Where is the school?",
+      "expected": "SCHOOL[brow-down] WHERE[brow-down]",
+      "got": "SCHOOL[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-where-father",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Where is my father?",
+      "expected": "MY[brow-down] FATHER[brow-down] WHERE[brow-down]",
+      "got": "MY[brow-down] FATHER[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-where-water",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Where is the water?",
+      "expected": "WATER[brow-down] WHERE[brow-down]",
+      "got": "WATER[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-where-going",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Where are you going?",
+      "expected": "YOU[brow-down] GO[brow-down] WHERE[brow-down]",
+      "got": "YOU[brow-down] GO[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-where-your-home",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Where is your home?",
+      "expected": "YOU[brow-down] HOME[brow-down] WHERE[brow-down]",
+      "got": "YOU[brow-down] HOME[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-where-go-school",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Where do you go to school?",
+      "expected": "YOU[brow-down] GO[brow-down] SCHOOL[brow-down] WHERE[brow-down]",
+      "got": "YOU[brow-down] GO[brow-down] SCHOOL[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-who-teacher",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Who is your teacher?",
+      "expected": "YOU[brow-down] TEACHER[brow-down] WHO[brow-down]",
+      "got": "YOU[brow-down] TEACHER[brow-down] WHO[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-what-want",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "What do you want?",
+      "expected": "YOU[brow-down] WANT[brow-down] WHAT[brow-down]",
+      "got": "YOU[brow-down] WANT[brow-down] WHAT[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-what-you-eat",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "What do you eat?",
+      "expected": "YOU[brow-down] EAT[brow-down] WHAT[brow-down]",
+      "got": "YOU[brow-down] EAT[brow-down] WHAT[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-what-drink",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "What do you drink?",
+      "expected": "YOU[brow-down] DRINK[brow-down] WHAT[brow-down]",
+      "got": "YOU[brow-down] DRINK[brow-down] WHAT[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-how-mother",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "How is your mother?",
+      "expected": "YOU[brow-down] MOTHER[brow-down] HOW[brow-down]",
+      "got": "YOU[brow-down] MOTHER[brow-down] HOW[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-how-your-friend",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "How is your friend?",
+      "expected": "YOU[brow-down] FRIEND[brow-down] HOW[brow-down]",
+      "got": "YOU[brow-down] FRIEND[brow-down] HOW[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-how-water",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "How is the water?",
+      "expected": "WATER[brow-down] HOW[brow-down]",
+      "got": "WATER[brow-down] HOW[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-why-sorry",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Why are you sorry?",
+      "expected": "YOU[brow-down] SORRY[brow-down] WHY[brow-down]",
+      "got": "YOU[brow-down] SORRY[brow-down] WHY[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-why-love",
+      "tags": [
+        "question",
+        "wh"
+      ],
+      "text": "Why do you love school?",
+      "expected": "YOU[brow-down] LOVE[brow-down] SCHOOL[brow-down] WHY[brow-down]",
+      "got": "YOU[brow-down] LOVE[brow-down] SCHOOL[brow-down] WHY[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "wh-neg-why",
+      "tags": [
+        "question",
+        "wh",
+        "negation"
+      ],
+      "text": "Why don't you eat?",
+      "expected": "YOU[brow-down] EAT[brow-down] NOT[head-shake] WHY[brow-down]",
+      "got": "YOU[brow-down] EAT[brow-down] NOT[head-shake] WHY[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-my-friend",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Are you my friend?",
+      "expected": "YOU[brow-up] MY[brow-up] FRIEND[brow-up]",
+      "got": "YOU[brow-up] MY[brow-up] FRIEND[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-love-me",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you love me?",
+      "expected": "YOU[brow-up] LOVE[brow-up] ME[brow-up]",
+      "got": "YOU[brow-up] LOVE[brow-up] ME[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-want-eat",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you want to eat?",
+      "expected": "YOU[brow-up] WANT[brow-up] EAT[brow-up]",
+      "got": "YOU[brow-up] WANT[brow-up] EAT[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-good",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Are you good?",
+      "expected": "YOU[brow-up] GOOD[brow-up]",
+      "got": "YOU[brow-up] GOOD[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-sorry",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Are you sorry?",
+      "expected": "YOU[brow-up] SORRY[brow-up]",
+      "got": "YOU[brow-up] SORRY[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-come-home",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Will you come home?",
+      "expected": "YOU[brow-up] COME[brow-up] HOME[brow-up]",
+      "got": "YOU[brow-up] COME[brow-up] HOME[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-mother-home",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Is your mother home?",
+      "expected": "YOU[brow-up] MOTHER[brow-up] HOME[brow-up]",
+      "got": "YOU[brow-up] MOTHER[brow-up] HOME[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-water-good",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Is the water good?",
+      "expected": "WATER[brow-up] GOOD[brow-up]",
+      "got": "WATER[brow-up] GOOD[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-english",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you understand English?",
+      "expected": "YOU[brow-up] UNDERSTAND[brow-up] ENGLISH[brow-up]",
+      "got": "YOU[brow-up] UNDERSTAND[brow-up] ENGLISH[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-friend-deaf",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Is your friend deaf?",
+      "expected": "YOU[brow-up] FRIEND[brow-up] DEAF[brow-up]",
+      "got": "YOU[brow-up] FRIEND[brow-up] DEAF[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-love-family",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you love your family?",
+      "expected": "YOU[brow-up] LOVE[brow-up] YOU[brow-up] FAMILY[brow-up]",
+      "got": "YOU[brow-up] LOVE[brow-up] YOU[brow-up] FAMILY[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-want-drink",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you want to drink water?",
+      "expected": "YOU[brow-up] WANT[brow-up] DRINK[brow-up] WATER[brow-up]",
+      "got": "YOU[brow-up] WANT[brow-up] DRINK[brow-up] WATER[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-want-go",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you want to go home?",
+      "expected": "YOU[brow-up] WANT[brow-up] GO[brow-up] HOME[brow-up]",
+      "got": "YOU[brow-up] WANT[brow-up] GO[brow-up] HOME[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-coming",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Are you coming?",
+      "expected": "YOU[brow-up] COME[brow-up]",
+      "got": "YOU[brow-up] GO[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": false,
+        "exact_full": false,
+        "gloss_sim": 0.5,
+        "nmm_acc": 0.5
+      }
+    },
+    {
+      "id": "yn-have-friend",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you have a friend?",
+      "expected": "YOU[brow-up] HAVE[brow-up] FRIEND[brow-up]",
+      "got": "YOU[brow-up] HAVE[brow-up] FRIEND[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-have-water",
+      "tags": [
+        "question",
+        "yn"
+      ],
+      "text": "Do you have water?",
+      "expected": "YOU[brow-up] HAVE[brow-up] WATER[brow-up]",
+      "got": "YOU[brow-up] HAVE[brow-up] WATER[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yn-neg-water",
+      "tags": [
+        "question",
+        "yn",
+        "negation"
+      ],
+      "text": "Do you not want water?",
+      "expected": "YOU[brow-up] WANT[brow-up] NOT[head-shake] WATER[brow-up]",
+      "got": "YOU[brow-up] WANT[brow-up] NOT[head-shake] WATER[brow-up]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-want-go",
+      "tags": [
+        "negation"
+      ],
+      "text": "I don't want to go home",
+      "expected": "ME WANT NOT[head-shake] GO HOME",
+      "got": "ME WANT NOT[head-shake] GO HOME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-understand-you",
+      "tags": [
+        "negation"
+      ],
+      "text": "I don't understand you",
+      "expected": "ME UNDERSTAND NOT[head-shake] YOU",
+      "got": "ME UNDERSTAND NOT[head-shake] YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-eat",
+      "tags": [
+        "negation"
+      ],
+      "text": "I don't eat",
+      "expected": "ME EAT NOT[head-shake]",
+      "got": "ME EAT NOT[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-go-school",
+      "tags": [
+        "negation"
+      ],
+      "text": "I don't go to school",
+      "expected": "ME GO NOT[head-shake] SCHOOL",
+      "got": "ME GO NOT[head-shake] SCHOOL",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-love-you",
+      "tags": [
+        "negation"
+      ],
+      "text": "I don't love you",
+      "expected": "ME LOVE NOT[head-shake] YOU",
+      "got": "ME LOVE NOT[head-shake] YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-you-help",
+      "tags": [
+        "negation"
+      ],
+      "text": "You don't help me",
+      "expected": "YOU HELP NOT[head-shake] ME",
+      "got": "YOU HELP NOT[head-shake] ME",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-friend-understand",
+      "tags": [
+        "negation"
+      ],
+      "text": "My friend doesn't understand",
+      "expected": "MY FRIEND UNDERSTAND NOT[head-shake]",
+      "got": "MY FRIEND UNDERSTAND NOT[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-mother-want",
+      "tags": [
+        "negation"
+      ],
+      "text": "My mother doesn't want water",
+      "expected": "MY MOTHER WANT NOT[head-shake] WATER",
+      "got": "MY MOTHER WANT NOT[head-shake] WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-have-water",
+      "tags": [
+        "negation"
+      ],
+      "text": "I don't have water",
+      "expected": "ME HAVE NOT[head-shake] WATER",
+      "got": "ME HAVE NOT[head-shake] WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-not-good",
+      "tags": [
+        "negation"
+      ],
+      "text": "I am not good",
+      "expected": "ME GOOD NOT[head-shake]",
+      "got": "ME GOOD NOT[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-want-eat",
+      "tags": [
+        "negation"
+      ],
+      "text": "I do not want to eat",
+      "expected": "ME WANT NOT[head-shake] EAT",
+      "got": "ME WANT NOT[head-shake] EAT",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-no-thanks",
+      "tags": [
+        "negation",
+        "greeting"
+      ],
+      "text": "No, thank you",
+      "expected": "NO[head-shake] THANK-YOU",
+      "got": "NO[head-shake] THANK-YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-no-understand",
+      "tags": [
+        "negation"
+      ],
+      "text": "No, I don't understand",
+      "expected": "NO[head-shake] ME UNDERSTAND NOT[head-shake]",
+      "got": "NO[head-shake] ME UNDERSTAND NOT[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-sorry-understand",
+      "tags": [
+        "negation"
+      ],
+      "text": "Sorry, I don't understand",
+      "expected": "SORRY ME UNDERSTAND NOT[head-shake]",
+      "got": "SORRY ME UNDERSTAND NOT[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "neg-no-only",
+      "tags": [
+        "negation"
+      ],
+      "text": "No",
+      "expected": "NO[head-shake]",
+      "got": "NO[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yes-love",
+      "tags": [
+        "affirmation"
+      ],
+      "text": "Yes, I love you",
+      "expected": "YES[head-nod] ME LOVE YOU",
+      "got": "YES[head-nod] ME LOVE YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yes-thanks",
+      "tags": [
+        "affirmation"
+      ],
+      "text": "Yes, thank you",
+      "expected": "YES[head-nod] THANK-YOU",
+      "got": "YES[head-nod] THANK-YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yes-please",
+      "tags": [
+        "affirmation"
+      ],
+      "text": "Yes, please",
+      "expected": "YES[head-nod] PLEASE",
+      "got": "YES[head-nod] PLEASE",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yes-friend-deaf",
+      "tags": [
+        "affirmation"
+      ],
+      "text": "Yes, my friend is deaf",
+      "expected": "YES[head-nod] MY FRIEND DEAF",
+      "got": "YES[head-nod] MY FRIEND DEAF",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "yes-only",
+      "tags": [
+        "affirmation"
+      ],
+      "text": "Yes",
+      "expected": "YES[head-nod]",
+      "got": "YES[head-nod]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "num-30",
+      "tags": [
+        "number"
+      ],
+      "text": "I am 30 years old",
+      "expected": "ME 30 YEARS OLD",
+      "got": "ME 30 YEARS OLD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "num-mother-50",
+      "tags": [
+        "number"
+      ],
+      "text": "My mother is 50 years old",
+      "expected": "MY MOTHER 50 YEARS OLD",
+      "got": "MY MOTHER 50 YEARS OLD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "num-phone",
+      "tags": [
+        "number"
+      ],
+      "text": "My phone number is 0712345678",
+      "expected": "MY PHONE NUMBER 0712345678",
+      "got": "MY PHONE NUMBER 0712345678",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-intro",
+      "tags": [
+        "multi",
+        "name"
+      ],
+      "text": "Hello, my name is Brian. I love school.",
+      "expected": "HELLO MY NAME BRIAN ME LOVE SCHOOL",
+      "got": "HELLO MY NAME BRIAN ME LOVE SCHOOL",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-sorry-understand",
+      "tags": [
+        "multi",
+        "negation"
+      ],
+      "text": "I am sorry. I don't understand.",
+      "expected": "ME SORRY ME UNDERSTAND NOT[head-shake]",
+      "got": "SORRY ME ME UNDERSTAND NOT[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": false,
+        "exact_full": false,
+        "gloss_sim": 0.8,
+        "nmm_acc": 0.8
+      }
+    },
+    {
+      "id": "multi-morning-how",
+      "tags": [
+        "multi",
+        "question"
+      ],
+      "text": "Good morning. How are you?",
+      "expected": "GOOD MORNING YOU[brow-down] HOW[brow-down]",
+      "got": "GOOD MORNING YOU[brow-down] HOW[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-thanks-understand",
+      "tags": [
+        "multi"
+      ],
+      "text": "Thank you. I understand.",
+      "expected": "THANK-YOU ME UNDERSTAND",
+      "got": "THANK-YOU ME UNDERSTAND",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-where-help",
+      "tags": [
+        "multi",
+        "question"
+      ],
+      "text": "Where is my friend? I want to help.",
+      "expected": "MY[brow-down] FRIEND[brow-down] WHERE[brow-down] ME WANT HELP",
+      "got": "MY[brow-down] FRIEND[brow-down] WHERE[brow-down] ME WANT HELP",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-water-have",
+      "tags": [
+        "multi",
+        "question"
+      ],
+      "text": "Do you want water? I have water.",
+      "expected": "YOU[brow-up] WANT[brow-up] WATER[brow-up] ME HAVE WATER",
+      "got": "YOU[brow-up] WANT[brow-up] WATER[brow-up] ME HAVE WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-yes-water-thanks",
+      "tags": [
+        "multi",
+        "affirmation"
+      ],
+      "text": "Yes, I want water. Thank you.",
+      "expected": "YES[head-nod] ME WANT WATER THANK-YOU",
+      "got": "YES[head-nod] ME WANT WATER THANK-YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-no-water-thanks",
+      "tags": [
+        "multi",
+        "negation"
+      ],
+      "text": "No, I don't want water. Thank you.",
+      "expected": "NO[head-shake] ME WANT NOT[head-shake] WATER THANK-YOU",
+      "got": "NO[head-shake] ME WANT NOT[head-shake] WATER THANK-YOU",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-parents",
+      "tags": [
+        "multi"
+      ],
+      "text": "My mother is home. My father is deaf.",
+      "expected": "MY MOTHER HOME MY FATHER DEAF",
+      "got": "MY MOTHER HOME MY FATHER DEAF",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-love-both",
+      "tags": [
+        "multi"
+      ],
+      "text": "I love my family and I love my friend",
+      "expected": "ME LOVE MY FAMILY ME LOVE MY FRIEND",
+      "got": "ME LOVE MY FAMILY ME LOVE MY FRIEND",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-hi-how",
+      "tags": [
+        "multi",
+        "question",
+        "vocab"
+      ],
+      "text": "Hi, how are you? I am good.",
+      "expected": "HELLO YOU[brow-down] HOW[brow-down] ME GOOD",
+      "got": "HELLO YOU[brow-down] HOW[brow-down] ME GOOD",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-two-questions",
+      "tags": [
+        "multi",
+        "question",
+        "wh"
+      ],
+      "text": "What is your name? Where is your home?",
+      "expected": "YOU[brow-down] NAME[brow-down] WHAT[brow-down] YOU[brow-down] HOME[brow-down] WHERE[brow-down]",
+      "got": "YOU[brow-down] NAME[brow-down] WHAT[brow-down] YOU[brow-down] HOME[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "multi-help-understand",
+      "tags": [
+        "multi",
+        "negation"
+      ],
+      "text": "Please help me. I don't understand.",
+      "expected": "PLEASE HELP ME ME UNDERSTAND NOT[head-shake]",
+      "got": "PLEASE HELP ME ME UNDERSTAND NOT[head-shake]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "noise-lower",
+      "tags": [
+        "noise",
+        "greeting"
+      ],
+      "text": "hello my name is mercy",
+      "expected": "HELLO MY NAME MERCY",
+      "got": "HELLO MY NAME MERCY",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "noise-caps",
+      "tags": [
+        "noise",
+        "question",
+        "wh"
+      ],
+      "text": "WHERE IS YOUR MOTHER",
+      "expected": "YOU[brow-down] MOTHER[brow-down] WHERE[brow-down]",
+      "got": "YOU[brow-down] MOTHER[brow-down] WHERE[brow-down]",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "noise-spaces",
+      "tags": [
+        "noise",
+        "greeting"
+      ],
+      "text": "good   morning my   friend",
+      "expected": "GOOD MORNING MY FRIEND",
+      "got": "GOOD MORNING MY FRIEND",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "noise-filler",
+      "tags": [
+        "noise"
+      ],
+      "text": "Um, I want water",
+      "expected": "ME WANT WATER",
+      "got": "ME WANT WATER",
+      "error": null,
+      "score": {
+        "exact_gloss": true,
+        "exact_full": true,
+        "gloss_sim": 1.0,
+        "nmm_acc": 1.0
+      }
+    },
+    {
+      "id": "noise-filler-mid",
+      "tags": [
+        "noise"
+      ],
+      "text": "I, uh, love my family",
+      "expected": "ME LOVE MY FAMILY",
+      "got": "ME LOVE MY FAMILY",
       "error": null,
       "score": {
         "exact_gloss": true,
