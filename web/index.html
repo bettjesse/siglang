@@ -3,48 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SigLang — Voice to KSL</title>
+    <meta name="theme-color" content="#4f46e5" />
+    <title>SigLang — Speech to Kenyan Sign Language</title>
   </head>
   <body>
     <main>
-      <section id="stage">
+      <section id="stage" aria-label="Signer">
+        <div id="avatar-loading" role="status">Loading avatar…</div>
         <div id="video-stage" hidden></div>
         <div id="caption"></div>
       </section>
       <aside>
-        <h1>Voice → KSL</h1>
-        <p class="warn">Prototype: signs are rough placeholders, not verified KSL.</p>
-        <div class="row voice">
-          <button id="live" title="Hands-free: signs each phrase as soon as you pause">🔴 Live</button>
-          <button id="record">🎤 Speak</button>
+        <header>
+          <h1>SigLang</h1>
+          <p class="subtitle">Speech to Kenyan Sign Language</p>
+          <p class="badge">Prototype · signs are not verified KSL</p>
+        </header>
+
+        <div class="mic-card">
+          <button id="mic" type="button" aria-pressed="false" aria-label="Turn microphone on" title="Microphone (M)">
+            <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" />
+            </svg>
+            <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M3 3l18 18" />
+            </svg>
+          </button>
+          <div>
+            <strong id="mic-label">Microphone off</strong>
+            <p id="mic-hint">Click to talk. Signing follows as you speak.</p>
+          </div>
         </div>
         <p id="interim"></p>
+
         <form id="text-form">
-          <input id="text" placeholder="…or type: Hello, my name is Jesse" autocomplete="off" />
+          <input id="text" placeholder="Or type: Hello, my name is Jesse" autocomplete="off" aria-label="Text to sign" />
           <button type="submit">Sign</button>
         </form>
-        <p id="status"></p>
-        <h2>Heard</h2>
-        <p id="transcript">—</p>
-        <h2>Gloss</h2>
+        <p id="status" role="status" aria-live="polite"></p>
+
+        <h2>You said</h2>
+        <p id="transcript"></p>
+        <h2>Signs</h2>
         <div id="gloss"></div>
-        <div class="row">
-          <label>Speed <input id="speed" type="range" min="0.25" max="1.5" step="0.05" value="1" /></label>
-          <button id="replay" disabled>↻ Replay</button>
+
+        <div class="controls">
+          <label for="speed">Speed <output id="speed-value" for="speed">1.00×</output></label>
+          <input id="speed" type="range" min="0.25" max="1.5" step="0.05" value="1" />
+          <button id="replay" type="button" disabled>↻ Replay</button>
+          <label for="mode">Signer</label>
+          <select id="mode">
+            <option value="avatar">3D avatar</option>
+            <option value="video">Signer videos</option>
+          </select>
+          <p id="mode-note" class="note"></p>
         </div>
-        <div class="row">
-          <label>Signer
-            <select id="mode">
-              <option value="avatar">3D avatar</option>
-              <option value="video">Signer videos</option>
-            </select>
-          </label>
-        </div>
-        <p id="mode-note" class="note"></p>
+
         <details>
-          <summary>Known signs (others are fingerspelled)</summary>
+          <summary>Known signs (other words are fingerspelled)</summary>
           <p id="vocab"></p>
         </details>
+        <p id="engine" class="note"></p>
       </aside>
     </main>
     <script type="module" src="/src/main.ts"></script>

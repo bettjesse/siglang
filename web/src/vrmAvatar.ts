@@ -96,10 +96,12 @@ export class VrmAvatar {
     this.yMap = Y_ANCHORS.map((a) => ({ signer: a.signer, model: refs[a.ref] }));
   }
 
-  static async load(url: string): Promise<VrmAvatar> {
+  static async load(url: string, onProgress?: (fraction: number) => void): Promise<VrmAvatar> {
     const loader = new GLTFLoader();
     loader.register((parser) => new VRMLoaderPlugin(parser));
-    const gltf = await loader.loadAsync(url);
+    const gltf = await loader.loadAsync(url, (e) => {
+      if (e.lengthComputable && e.total) onProgress?.(e.loaded / e.total);
+    });
     const vrm = gltf.userData.vrm as VRM | undefined;
     if (!vrm) throw new Error(`${url} is not a VRM file`);
     VRMUtils.removeUnnecessaryVertices(gltf.scene);

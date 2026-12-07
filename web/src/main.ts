@@ -3,7 +3,6 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import {
   browserSpeechSupported,
   health,
-  startBrowserSpeech,
   startLiveSpeech,
   startRecording,
   transcribe,
@@ -20,12 +19,15 @@ import "./style.css";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const stage = $("stage");
-const recordBtn = $<HTMLButtonElement>("record");
-const liveBtn = $<HTMLButtonElement>("live");
+const micBtn = $<HTMLButtonElement>("mic");
+const micLabel = $("mic-label");
+const micHint = $("mic-hint");
 const interimEl = $("interim");
 const textForm = $<HTMLFormElement>("text-form");
 const textInput = $<HTMLInputElement>("text");
 const speed = $<HTMLInputElement>("speed");
+const speedValue = $<HTMLOutputElement>("speed-value");
+const engineEl = $("engine");
 const replayBtn = $<HTMLButtonElement>("replay");
 const statusEl = $("status");
 const transcriptEl = $("transcript");
@@ -37,11 +39,11 @@ const vocabEl = $("vocab");
 vocabEl.textContent = signGlosses().join(", ");
 
 // ---- 3D scene ----
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+// Transparent canvas so the stage's CSS background shows through.
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(devicePixelRatio);
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xeef2f5);
 const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 20);
 camera.position.set(0, 1.35, 2.1);
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -62,13 +64,19 @@ interface Signer {
   update(dt: number, nmm?: Nmm): void;
 }
 
-let avatar: Signer = new Avatar();
-scene.add(avatar.root);
-avatar.apply({ right: REST, left: REST });
+// Nothing is shown until the VRM arrives; the procedural avatar is only a fallback if it fails.
+let avatar: Signer | undefined;
+const loadingEl = $("avatar-loading");
+floor.visible = false;
 
-VrmAvatar.load("/avatar.vrm")
+function avatarLoaded() {
+  loadingEl.hidden = true;
+  floor.visible = true;
+}
+
+VrmAvatar.load("/avatar.vrm", (f) => (loadingEl.textContent = `Loading avatar… ${Math.round(f * 100)}%`))
   .then((vrm) => {
-    scene.remove(avatar.root);
+    avatarLoaded();
     avatar = vrm;
     scene.add(vrm.root);
     vrm.apply({ right: REST, left: REST });
@@ -79,7 +87,14 @@ VrmAvatar.load("/avatar.vrm")
     camera.position.set(0, faceY - 0.3, 2.05);
     controls.update();
   })
-  .catch((err) => console.warn("VRM avatar not loaded, using the procedural avatar:", err));
+  .catch((err) => {
+    console.warn("VRM avatar not loaded, using the procedural avatar:", err);
+    avatarLoaded();
+    const fallback = new Avatar();
+    fallback.apply({ right: REST, left: REST });
+    scene.add(fallback.root);
+    avatar = fallback;
+  });
 
 function resize() {
   const { clientWidth: w, clientHeight: h } = stage;
@@ -145,7 +160,7 @@ function play(result: TranslateResult) {
 /** Appends a translation to the signing queue; the signer keeps going without restarting. */
 function enqueue(result: TranslateResult) {
   if (result.text) {
-    const prev = transcriptEl.textContent === "—" ? "" : transcriptEl.textContent ?? "";
+    const prev = transcriptEl.textContent ?? "";
     transcriptEl.textContent = `${prev} ${result.text}`.trim().slice(-400);
   }
   if (!result.gloss.length) return;
@@ -214,7 +229,14 @@ function setMode(next: Mode) {
 }
 
 modeSel.onchange = () => setMode(modeSel.value as Mode);
-speed.oninput = () => videoPlayer.setRate(Number(speed.value));
+function setSpeed(value: string) {
+  speed.value = value;
+  speedValue.value = `${Number(speed.value).toFixed(2)}×`;
+  videoPlayer.setRate(Number(speed.value));
+  localStorage.setItem("siglang.speed", speed.value);
+}
+speed.oninput = () => setSpeed(speed.value);
+setSpeed(localStorage.getItem("siglang.speed") ?? speed.value);
 
 fetch(MANIFEST_URL)
   .then(async (r) => {
@@ -245,10 +267,10 @@ function frame(now: number) {
   last = now;
   if (timeline && playhead <= timeline.duration) {
     playhead += dt * Number(speed.value) * catchUp();
-    avatar.apply(sample(timeline, playhead));
+    avatar?.apply(sample(timeline, playhead));
     updateHighlight();
   }
-  avatar.update(dt, timeline && playhead <= timeline.duration ? nmmAt(playhead) : undefined);
+  avatar?.update(dt, timeline && playhead <= timeline.duration ? nmmAt(playhead) : undefined);
   if (mode === "avatar") renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
@@ -272,6 +294,7 @@ textForm.onsubmit = async (e) => {
   try {
     setStatus("Translating…");
     const result = await translate(text);
+    textInput.value = "";
     if (live) enqueue(result);
     else play(result);
     doneWorking();
@@ -280,40 +303,71 @@ textForm.onsubmit = async (e) => {
   }
 };
 
-let useServerSpeech = false;
-let recording: { stop: () => Promise<TranslateResult> } | undefined;
+// ---- Microphone (one toggle, like a call app) ----
+// "live": browser speech recognition, signs while you talk.
+// "record": no browser recognition, so record a clip and send it to the server's Whisper on mic-off.
+type MicMode = "live" | "record" | "none";
+let micMode: MicMode = browserSpeechSupported() ? "live" : "none";
 
-function resetRecordBtn() {
-  recording = undefined;
-  recordBtn.classList.remove("recording");
-  recordBtn.textContent = "🎤 Speak";
+const MIC_HINTS: Record<MicMode, { off: string; on: string }> = {
+  live: { off: "Click to talk. Signing follows as you speak.", on: "Signing follows a few words behind you. Click to stop." },
+  record: { off: "Click to talk, click again to sign it.", on: "Click again to sign what you said." },
+  none: { off: "Voice needs Chrome or Edge. Typing still works.", on: "" },
+};
+
+function setMic(on: boolean) {
+  micBtn.setAttribute("aria-pressed", String(on));
+  micBtn.setAttribute("aria-label", on ? "Turn microphone off" : "Turn microphone on");
+  micLabel.textContent = on ? (micMode === "live" ? "Listening" : "Recording") : "Microphone off";
+  micHint.textContent = MIC_HINTS[micMode][on ? "on" : "off"];
+  micBtn.disabled = micMode === "none";
 }
 
-recordBtn.onclick = async () => {
+let recording: { stop: () => Promise<Blob> } | undefined;
+
+async function toggleRecording() {
+  if (!recording) {
+    recording = await startRecording();
+    setMic(true);
+    return;
+  }
+  const rec = recording;
+  recording = undefined;
+  setMic(false);
+  micBtn.classList.add("busy");
+  setStatus("Transcribing and translating…");
   try {
-    if (!recording) {
-      if (useServerSpeech) {
-        const r = await startRecording();
-        recording = { stop: async () => transcribe(await r.stop()) };
-      } else {
-        const r = startBrowserSpeech();
-        recording = { stop: async () => translate(await r.stop()) };
-      }
-      recordBtn.classList.add("recording");
-      recordBtn.textContent = "■ Stop";
-      setStatus("Listening… click Stop when done.");
-      return;
-    }
-    const rec = recording;
-    resetRecordBtn();
-    setStatus("Transcribing and translating…");
-    play(await rec.stop());
+    play(await transcribe(await rec.stop()));
     doneWorking();
+  } finally {
+    micBtn.classList.remove("busy");
+  }
+}
+
+micBtn.onclick = async () => {
+  if (micBtn.classList.contains("busy")) return;
+  try {
+    if (micMode === "live") {
+      if (live) stopLive();
+      else startLive();
+    } else if (micMode === "record") {
+      await toggleRecording();
+    }
   } catch (err) {
-    resetRecordBtn();
+    recording = undefined;
+    setMic(false);
     setStatus(String(err), true);
   }
 };
+
+// Teams-style shortcut: M toggles the mic when you're not typing.
+document.addEventListener("keydown", (e) => {
+  const typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement;
+  if (e.key.toLowerCase() === "m" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && !micBtn.disabled) {
+    e.preventDefault();
+    micBtn.click();
+  }
+});
 
 // ---- Hands-free live mode ----
 let live: { stop: () => void } | undefined;
@@ -322,9 +376,7 @@ let liveQueue: Promise<void> = Promise.resolve();
 function stopLive(msg = "") {
   live?.stop();
   live = undefined;
-  liveBtn.classList.remove("on");
-  liveBtn.textContent = "🔴 Live";
-  recordBtn.disabled = false;
+  setMic(false);
   interimEl.textContent = "";
   setStatus(msg, Boolean(msg));
 }
@@ -351,8 +403,7 @@ function sendLive(text: string) {
   });
 }
 
-liveBtn.onclick = () => {
-  if (live) return stopLive();
+function startLive() {
   sentWords = 0;
   live = startLiveSpeech({
     onInterim: (text) => {
@@ -373,29 +424,17 @@ liveBtn.onclick = () => {
     },
     onError: (msg) => stopLive(msg),
   });
-  liveBtn.classList.add("on");
-  liveBtn.textContent = "■ Stop live";
-  recordBtn.disabled = true;
-  setStatus("Live: just talk — signing follows a few words behind you.");
-};
+  setMic(true);
+  setStatus("");
+}
+
+setMic(false);
 
 health()
   .then((h) => {
-    useServerSpeech = h.transcription;
-    const tr = h.llm ? "Azure OpenAI translation" : "word-rule translation";
-    if (h.transcription) {
-      setStatus(`Voice: Azure Whisper · ${tr}`);
-    } else if (browserSpeechSupported()) {
-      setStatus(`Voice: browser speech recognition · ${tr}`);
-    }
-    if (!browserSpeechSupported()) {
-      liveBtn.disabled = true;
-      liveBtn.title = "Live mode needs browser speech recognition (Chrome/Edge)";
-    }
-    if (!h.transcription && !browserSpeechSupported()) {
-      recordBtn.disabled = true;
-      recordBtn.title = "Use Chrome/Edge, or set AZURE_OPENAI_TRANSCRIBE_DEPLOYMENT";
-      setStatus("Voice unavailable in this browser (try Chrome/Edge). Typing still works.");
-    }
+    if (micMode === "none" && h.transcription) micMode = "record";
+    setMic(false);
+    const voice = micMode === "live" ? "browser speech recognition" : micMode === "record" ? "Azure Whisper" : "unavailable";
+    engineEl.textContent = `Voice: ${voice} · Translation: ${h.llm ? "Azure OpenAI" : "word rules"}`;
   })
-  .catch(() => setStatus("Backend not reachable on :8080 — start it with `go run .` in server/.", true));
+  .catch(() => setStatus("Can't reach the SigLang server on :8080. Start it with `go run .` in server/, then reload.", true));

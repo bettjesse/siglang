@@ -2,9 +2,10 @@
 
 Speak (or type) English; a 3D avatar signs it in KSL.
 
-- **🔴 Live** — hands-free: keep talking; each phrase is translated when you pause and appended to the signing
-  (Chrome/Edge speech recognition). The avatar speeds up slightly if it falls behind.
-- **🎤 Speak** — record one utterance, then sign it. **Type** — sign typed text.
+- **Microphone toggle** (click, or press **M**) — on: keep talking; each phrase is translated as you speak and appended
+  to the signing (Chrome/Edge speech recognition). The avatar speeds up slightly if it falls behind. In browsers without
+  speech recognition, mic on records and mic off sends the clip to Azure Whisper, then signs it.
+- **Type** — sign typed text.
 
 ```
 Mic ──► speech-to-text ──► English text ──► KSL gloss ──► sign clips ──► Three.js avatar

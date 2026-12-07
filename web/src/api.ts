@@ -84,31 +84,6 @@ function newRecognizer(): SpeechRecognitionLike {
   return new (w.SpeechRecognition ?? w.webkitSpeechRecognition)();
 }
 
-export function startBrowserSpeech(lang = "en-KE"): { stop: () => Promise<string> } {
-  const rec = newRecognizer();
-  rec.lang = lang;
-  rec.interimResults = false;
-  rec.continuous = true;
-  let text = "";
-  let error: string | undefined;
-  let done: (() => void) | undefined;
-  const ended = new Promise<void>((r) => (done = r));
-  rec.onresult = (e) => {
-    text = Array.from(e.results, (r) => r[0].transcript).join(" ");
-  };
-  rec.onerror = (e) => (error = e.error);
-  rec.onend = () => done?.();
-  rec.start();
-  return {
-    stop: async () => {
-      rec.stop();
-      await ended;
-      if (error && error !== "no-speech" && error !== "aborted") throw new Error(`Speech recognition: ${error}`);
-      return text.trim();
-    },
-  };
-}
-
 export interface LiveSpeechHandlers {
   /** A finished phrase (the speaker paused). */
   onPhrase: (text: string) => void;
