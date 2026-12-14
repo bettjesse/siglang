@@ -71,6 +71,7 @@ The Python service reads the same `server/.env` (a `translator/.env` takes prece
 | `TRANSLATOR_URL` | Python translator, e.g. `http://127.0.0.1:8000`. Empty = word-rule translator only |
 | `LEXICON_PATH` | optional; sign lexicon the Python service reads its vocabulary from (default `web/src/lexicon.ts`) |
 | `SIGNER_VIDEO_ONLY` | optional; `1` limits the translator's vocabulary to glosses with a signer video clip (see Signer videos mode) |
+| `SITE_PASSWORD` | optional; puts the whole site behind a browser password prompt (any username). `/api/health` stays open for hosting health checks. Use it for shared staging links so others can't spend your Azure credits |
 
 If `TRANSLATOR_URL` is empty, or the service is down or errors, the Go server uses the word-rule translator in `server/translate.go`.
 

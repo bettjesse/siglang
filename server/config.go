@@ -15,6 +15,8 @@ type Config struct {
 	TranscribeLanguage string
 	TranslatorURL      string
 	StaticDir          string
+	// SitePassword, when set, puts the whole site behind HTTP basic auth (for shared staging links).
+	SitePassword string
 }
 
 func (c Config) TranscriptionConfigured() bool {
@@ -32,6 +34,7 @@ func loadConfig() Config {
 		TranscribeLanguage: os.Getenv("TRANSCRIBE_LANGUAGE"),
 		TranslatorURL:      strings.TrimRight(os.Getenv("TRANSLATOR_URL"), "/"),
 		StaticDir:          getenv("STATIC_DIR", "../web/dist"),
+		SitePassword:       os.Getenv("SITE_PASSWORD"),
 	}
 }
 

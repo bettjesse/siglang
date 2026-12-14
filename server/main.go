@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/subtle"
 	"encoding/json"
 	"log"
 	"net/http"
@@ -24,7 +25,25 @@ func (s *Server) routes() http.Handler {
 	if st, err := os.Stat(s.cfg.StaticDir); err == nil && st.IsDir() {
 		mux.Handle("/", http.FileServer(http.Dir(s.cfg.StaticDir)))
 	}
+	if s.cfg.SitePassword != "" {
+		return requirePassword(mux, s.cfg.SitePassword)
+	}
 	return mux
+}
+
+// requirePassword asks for HTTP basic auth (any username) on everything except the health check,
+// which hosting platforms probe without credentials.
+func requirePassword(next http.Handler, password string) http.Handler {
+	want := []byte(password)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, got, _ := r.BasicAuth()
+		if r.URL.Path != "/api/health" && subtle.ConstantTimeCompare([]byte(got), want) != 1 {
+			w.Header().Set("WWW-Authenticate", `Basic realm="SigLang", charset="UTF-8"`)
+			http.Error(w, "password required", http.StatusUnauthorized)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 func (s *Server) handleHealth(w http.ResponseWriter, _ *http.Request) {

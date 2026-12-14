@@ -130,3 +130,26 @@ func TestHandleTranslateIncludesSigns(t *testing.T) {
 	}
 }
 
+func TestSitePassword(t *testing.T) {
+	h := (&Server{cfg: Config{SitePassword: "s3cret"}, translator: RuleTranslator{}}).routes()
+	cases := []struct {
+		method, path, password string
+		want                   int
+	}{
+		{http.MethodPost, "/api/translate", "", http.StatusUnauthorized},
+		{http.MethodPost, "/api/translate", "wrong", http.StatusUnauthorized},
+		{http.MethodPost, "/api/translate", "s3cret", http.StatusOK},
+		{http.MethodGet, "/api/health", "", http.StatusOK},
+	}
+	for _, c := range cases {
+		req := httptest.NewRequest(c.method, c.path, strings.NewReader(`{"text":"hello"}`))
+		if c.password != "" {
+			req.SetBasicAuth("anyone", c.password)
+		}
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		if rec.Code != c.want {
+			t.Errorf("%s %s with password %q: status %d, want %d", c.method, c.path, c.password, rec.Code, c.want)
+		}
+	}
+}
