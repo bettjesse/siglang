@@ -109,9 +109,10 @@ const SIGNS: SignClip[] = [
     k(0.66, p("index", [0.14, 1.3, 0.3], [0, 0, 20])),
     k(1, p("index", [0.14, 1.3, 0.3], [0, 0, -20])),
   ] },
+  // Knuckles meet at the midline (wrists a palm's length out to each side).
   { gloss: "HOW", duration: 0.9, keyframes: [
-    both(0, "bentB", [0.04, 1.2, 0.3], MED_DOWN),
-    both(1, "bentB", [0.06, 1.2, 0.34], MED_UP),
+    both(0, "bentB", [0.11, 1.2, 0.3], MED_DOWN),
+    both(1, "bentB", [0.12, 1.2, 0.34], MED_UP),
   ] },
   { gloss: "HELP", duration: 0.9, keyframes: [
     k(0, p("A", [0.06, 1.17, 0.3], UP_MED), p("B", [0.08, 1.1, 0.3], MED_UP)),

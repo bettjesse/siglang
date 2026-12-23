@@ -10,6 +10,8 @@ const WHITE = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 }
 const SHOULDER: Vec3 = [0.19, 1.42, 0];
 const UPPER_ARM = 0.28;
 const FOREARM = 0.26;
+// Wrist to knuckles along the hand.
+const KNUCKLE_Y = 0.088;
 const ELBOW_POLE = new THREE.Vector3(0.6, -1, -0.35).normalize();
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -53,7 +55,7 @@ class Hand {
     const lens = [[0.04, 0.025, 0.02], [0.044, 0.028, 0.022], [0.041, 0.026, 0.02], [0.032, 0.02, 0.018]];
     xs.forEach((x, i) => {
       const f = this.chain(lens[i], 0.0085);
-      f.joints[0].position.set(x, 0.088, 0);
+      f.joints[0].position.set(x, KNUCKLE_Y, 0);
       this.root.add(f.joints[0]);
       this.fingers.push(f);
     });
@@ -119,6 +121,8 @@ class Arm {
 
   apply(p: ResolvedPose) {
     const target = new THREE.Vector3(...p.pos);
+    // `pos` may place the knuckle rather than the wrist (HandPose.at).
+    if (p.knuckle) target.sub(new THREE.Vector3(0, KNUCKLE_Y * p.knuckle, 0).applyQuaternion(p.rot));
     const { elbow, wrist } = solveElbow(this.shoulder, target, UPPER_ARM, FOREARM, ELBOW_POLE);
     span(this.upper, this.shoulder, elbow);
     span(this.fore, elbow, wrist);

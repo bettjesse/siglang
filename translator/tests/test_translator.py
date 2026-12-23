@@ -57,6 +57,12 @@ def test_build_messages_layout():
     assert json.loads(msgs[-2]["content"]) == {"clauses": []}
 
 
+@pytest.fixture(autouse=True)
+def _no_captured_signs(tmp_path, monkeypatch):
+    """Keep vocabulary tests independent of a real web/public/avatar-signs.json."""
+    monkeypatch.setenv("AVATAR_SIGNS_PATH", str(tmp_path / "no-avatar-signs.json"))
+
+
 def test_vocabulary_comes_from_the_lexicon():
     assert DEFAULT_LEXICON.exists()
     vocab = load_vocabulary()
@@ -74,6 +80,16 @@ def test_vocabulary_includes_signer_video_glosses(tmp_path):
     manifest = tmp_path / "manifest.json"
     manifest.write_text('{"clips": {"not": {"src": "n.mp4"}, "WHO": {"src": "w.mp4"}}, "letters": {"A": {"src": "a.mp4"}}}', encoding="utf-8")
     assert load_vocabulary(lexicon, manifest) == ["HELLO", "NOT", "WHO"]
+
+
+def test_vocabulary_includes_captured_avatar_signs(tmp_path):
+    lexicon = tmp_path / "lexicon.ts"
+    lexicon.write_text('{ gloss: "HELLO" }', encoding="utf-8")
+    captured = tmp_path / "avatar-signs.json"
+    captured.write_text('{"signs": [{"gloss": "welcome", "duration": 1, "keyframes": []}, {"oops": 1}, 5]}', encoding="utf-8")
+    assert load_vocabulary(lexicon, tmp_path / "none.json", captured=captured) == ["HELLO", "WELCOME"]
+    captured.write_text('{"signs": 3}', encoding="utf-8")
+    assert load_vocabulary(lexicon, tmp_path / "none.json", captured=captured) == ["HELLO"]
 
 
 @pytest.mark.parametrize("content", ["not json", "[]", '{"clips": 5}', '{"clips": null}'])

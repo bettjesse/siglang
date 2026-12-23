@@ -11,7 +11,9 @@ import {
 } from "./api.ts";
 import { Avatar } from "./avatar.ts";
 import { VrmAvatar, type Nmm } from "./vrmAvatar.ts";
-import { signGlosses } from "./lexicon.ts";
+import { registerSigns, signGlosses } from "./lexicon.ts";
+import { parseCapturedSigns } from "./capturedsigns.ts";
+import { multiWordSigns, settledCount } from "./livechunk.ts";
 import { extendTimeline, REST, sample, segmentAt, type Timeline } from "./timeline.ts";
 import { manifestGlosses, missingGlosses, parseManifest, planVideoSequence, type PlannedSegment, type SignManifest } from "./signvideo.ts";
 import { VideoPlayer } from "./videoplayer.ts";
@@ -252,6 +254,22 @@ fetch(MANIFEST_URL)
     modeNote.textContent = "Signer videos: none yet. Add clips to web/public/signs/ (see README there).";
   });
 
+// Avatar signs captured from signer videos (tools/extract_avatar_signs.py) replace hand-authored ones.
+// signs/avatar-signs.local.json is optional and git-ignored: signs being tried out on this machine only.
+async function loadCapturedSigns(url: string) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) return;
+    const signs = parseCapturedSigns(await r.json());
+    if (!signs.length) return;
+    registerSigns(signs);
+    if (mode === "avatar") vocabEl.textContent = signGlosses().join(", ");
+  } catch {
+    // No such file, or not sign data: keep the signs we have.
+  }
+}
+loadCapturedSigns("/avatar-signs.json").then(() => loadCapturedSigns("/signs/avatar-signs.local.json"));
+
 function updateHighlight() {
   const seg = timeline && segmentAt(timeline, playhead);
   for (const chip of glossEl.children) {
@@ -382,7 +400,7 @@ function stopLive(msg = "") {
 }
 
 // Streaming: while a phrase is still being spoken, send each run of words the recognizer has
-// settled on (all but the last word, which may still change) instead of waiting for a pause.
+// settled on (see livechunk.ts) instead of waiting for a pause.
 const STREAM_MIN_WORDS = 2;
 const STREAM_MAX_WAIT_MS = 900;
 let sentWords = 0;
@@ -409,7 +427,8 @@ function startLive() {
     onInterim: (text) => {
       interimEl.textContent = text;
       const w = words(text);
-      const stable = w.length - 1;
+      const glosses = manifest ? [...signGlosses(), ...manifestGlosses(manifest)] : signGlosses();
+      const stable = settledCount(w, multiWordSigns(glosses));
       const waiting = stable - sentWords;
       if (waiting >= STREAM_MIN_WORDS || (waiting > 0 && performance.now() - lastSentAt > STREAM_MAX_WAIT_MS)) {
         sendLive(w.slice(sentWords, stable).join(" "));

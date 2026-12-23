@@ -4,7 +4,7 @@
  *
  * Coordinates are "signer space" in metres, mirrored per hand:
  *   x > 0 = outward toward that hand's own side, y = height above floor, z > 0 = forward (toward viewer).
- * `pos` is the wrist position. `rot` is an XYZ Euler rotation in degrees; [0,0,0] means
+ * `pos` is the wrist position (or the middle knuckle, see `HandPose.at`). `rot` is an XYZ Euler rotation in degrees; [0,0,0] means
  * fingers pointing up with the palm facing forward.
  */
 export type Vec3 = [number, number, number];
@@ -25,6 +25,12 @@ export interface Handshape {
 
 export interface HandPose {
   pos: Vec3;
+  /**
+   * Which part of the hand `pos` places: the wrist (default) or the middle finger's knuckle.
+   * Signs captured from video use "knuckle", so the hand itself lands where the signer's hand was
+   * whatever the avatar's hand size.
+   */
+  at?: "wrist" | "knuckle";
   rot?: Vec3;
   /** Name from the handshape library, or an inline handshape. */
   shape: string | Handshape;

@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { VRMHumanBoneName, VRMLoaderPlugin, VRMUtils, type VRM } from "@pixiv/three-vrm";
 import { solveElbow } from "./avatar.ts";
+import { BodyProfile, separation } from "./collide.ts";
 import type { ResolvedPose, ResolvedShape } from "./timeline.ts";
 
 export type Nmm = "brow-down" | "brow-up" | "head-shake" | "head-nod";
@@ -23,10 +24,33 @@ const Y_ANCHORS: { signer: number; ref: "hand" | "shoulder" | "chin" | "eyes" }[
   { signer: 1.67, ref: "eyes" },
 ];
 const SIGNER_SHOULDER_X = 0.19;
+// From the chin up, sideways positions are measured against the head (half its width, ear to ear), so a
+// hand beside the head stays beside it whatever the model's head size. Between shoulders and chin the two blend.
+const SIGNER_HEAD_HALF = 0.1;
+const SIGNER_SHOULDER_Y = 1.42;
+const SIGNER_CHIN_Y = 1.53;
+
+/** Signer-space x at signer-space height y -> model x. */
+export function sidewaysToModel(x: number, y: number, xScale: number, headHalf: number): number {
+  const byBody = x * xScale;
+  const out = Math.abs(x) - SIGNER_HEAD_HALF;
+  const byHead = Math.sign(x) * (out <= 0 ? (Math.abs(x) / SIGNER_HEAD_HALF) * headHalf : headHalf + out * xScale);
+  const nearHead = Math.min(1, Math.max(0, (y - SIGNER_SHOULDER_Y) / (SIGNER_CHIN_Y - SIGNER_SHOULDER_Y)));
+  return byBody + nearHead * (byHead - byBody);
+}
 const ELBOW_POLE = new THREE.Vector3(0.3, -1, -0.2).normalize();
 const FOREARM_TWIST_SHARE = 0.6;
 const FINGER_BEND = [1.55, 1.7, 1.2];
 const FINGER_FAN = [0.22, 0.06, -0.1, -0.22];
+// Collision proxies (metres): hands and forearms are capsules around their bones.
+const HAND_RADIUS = 0.016;
+const FOREARM_RADIUS = 0.035;
+const BODY_CLEARANCE = 0.012;
+// Points along the forearm checked against the body, as fractions of the way from wrist to elbow.
+const FOREARM_PROBES = [0.25, 0.5];
+const CONSTRAINT_PASSES = 3;
+// Corrections ease in and out over roughly this time constant instead of snapping (seconds).
+const CORRECTION_EASE = 0.06;
 
 const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
@@ -43,6 +67,14 @@ const SEGMENTS = ["Proximal", "Intermediate", "Distal"] as const;
 /** Mirror a rotation across the YZ plane (left side <-> right side). */
 const mirrorQ = (q: THREE.Quaternion) => new THREE.Quaternion(q.x, -q.y, -q.z, q.w);
 
+/** Where a hand is headed this frame, in model space (right hand already mirrored to its real side). */
+interface HandTarget {
+  wrist: THREE.Vector3;
+  /** Knuckles and fingertips, relative to the wrist. */
+  knuckles: THREE.Vector3;
+  tips: THREE.Vector3;
+}
+
 interface ArmPose {
   upper: THREE.Quaternion;
   lower: THREE.Quaternion;
@@ -56,13 +88,19 @@ export class VrmAvatar {
   private upperLen: number;
   private foreLen: number;
   private xScale: number;
+  private headHalf: number; // half the head's width at eye height
   private yMap: { signer: number; model: number }[];
   private thumbRest: THREE.Vector3;
+  private palmLen: number;
+  private fingerLen: number;
+  private body: BodyProfile;
   private time = 0;
   private nextBlink = 2;
   private weights: Record<string, number> = { angry: 0, surprised: 0, blink: 0 };
   private headNod = 0;
   private headShake = 0;
+  private lastDt = 1 / 60;
+  private correction = { left: new THREE.Vector3(), right: new THREE.Vector3() };
 
   private vrm: VRM;
 
@@ -82,6 +120,13 @@ export class VrmAvatar {
     this.foreLen = elbow.distanceTo(wrist);
     this.xScale = this.shoulder.x / SIGNER_SHOULDER_X;
     this.thumbRest = pos("leftThumbProximal").sub(pos("leftThumbMetacarpal")).normalize();
+    const knuckle = pos("leftMiddleProximal");
+    this.palmLen = wrist.distanceTo(knuckle);
+    this.fingerLen = knuckle.distanceTo(pos("leftMiddleDistal")) + 0.02;
+    // Arms stick out sideways in the rest T-pose, so a width limit inside the shoulders leaves the body.
+    // It also leaves out the hips, which hands at rest brush against.
+    const torsoHalfWidth = this.shoulder.x * 0.8;
+    this.body = new BodyProfile(meshPoints(vrm.scene), (p) => Math.abs(p.x) < torsoHalfWidth);
 
     const head = pos("head");
     const eyeNode = vrm.humanoid.getNormalizedBoneNode("leftEye");
@@ -94,6 +139,10 @@ export class VrmAvatar {
       eyes: eyeY,
     };
     this.yMap = Y_ANCHORS.map((a) => ({ signer: a.signer, model: refs[a.ref] }));
+    this.headHalf = 0;
+    for (const p of meshPoints(vrm.scene)) {
+      if (Math.abs(p.y - eyeY) < 0.03) this.headHalf = Math.max(this.headHalf, Math.abs(p.x));
+    }
   }
 
   static async load(url: string, onProgress?: (fraction: number) => void): Promise<VrmAvatar> {
@@ -121,13 +170,30 @@ export class VrmAvatar {
   }
 
   apply(pose: { right: ResolvedPose; left: ResolvedPose }) {
-    this.setArm("left", this.solveArm(pose.left));
-    this.setArm("right", this.mirrorArm(this.solveArm(pose.right)));
+    // Hand-authored signs and the straight paths between them can put a hand inside the body or the
+    // other hand; nudge the wrist targets apart before solving the arms.
+    const left = this.handTarget(pose.left, false);
+    const right = this.handTarget(pose.right, true);
+    const wanted = { left: left.wrist.clone(), right: right.wrist.clone() };
+    for (let i = 0; i < CONSTRAINT_PASSES; i++) {
+      this.separate(left, right);
+      this.keepInFront(left, false);
+      this.keepInFront(right, true);
+    }
+    const follow = 1 - Math.exp(-this.lastDt / CORRECTION_EASE);
+    for (const side of ["left", "right"] as const) {
+      const h = side === "left" ? left : right;
+      this.correction[side].lerp(h.wrist.sub(wanted[side]), follow);
+      h.wrist.copy(wanted[side]).add(this.correction[side]);
+    }
+    this.setArm("left", this.solveArm(left.wrist, pose.left));
+    this.setArm("right", this.mirrorArm(this.solveArm(mirrorX(right.wrist), pose.right)));
   }
 
   /** Advances blinking, breathing, facial grammar and spring bones (hair). */
   update(dt: number, nmm?: Nmm) {
     this.time += dt;
+    if (dt > 0) this.lastDt = dt;
     const ease = 1 - Math.exp(-dt * 8);
     const approach = (key: string, target: number) => (this.weights[key] += (target - this.weights[key]) * ease);
 
@@ -176,11 +242,66 @@ export class VrmAvatar {
       const b = m[i];
       y = a.model + ((p[1] - a.signer) / (b.signer - a.signer)) * (b.model - a.model);
     }
-    return new THREE.Vector3(p[0] * this.xScale, y, this.shoulder.z + 0.02 + p[2] * 0.8);
+    return new THREE.Vector3(sidewaysToModel(p[0], p[1], this.xScale, this.headHalf), y, this.shoulder.z + 0.02 + p[2] * 0.8);
   }
 
-  private solveArm(p: ResolvedPose): ArmPose {
-    const target = this.toModel(p.pos);
+  private handTarget(p: ResolvedPose, mirrored: boolean): HandTarget {
+    const wrist = this.toModel(p.pos);
+    const handW = p.rot.clone().multiply(HAND_FRAME);
+    // Hand bone frame: fingers +X, palm toward -Y. Fingers bend toward the palm side.
+    const along = new THREE.Vector3(1, 0, 0).applyQuaternion(handW);
+    const palmward = new THREE.Vector3(0, -1, 0).applyQuaternion(handW);
+    const avg = (j: number) => p.shape.fingers.reduce((sum, f) => sum + f[j], 0) / 4;
+    const bend = avg(0) * FINGER_BEND[0] + avg(1) * FINGER_BEND[1] * 0.5;
+    const knuckles = along.clone().multiplyScalar(this.palmLen);
+    if (p.knuckle) wrist.addScaledVector(knuckles, -p.knuckle); // `pos` placed the knuckle, not the wrist
+    const tips = knuckles.clone().add(
+      along.multiplyScalar(Math.cos(bend)).addScaledVector(palmward, Math.sin(bend)).multiplyScalar(this.fingerLen * (1 - 0.3 * avg(2))),
+    );
+    if (mirrored) for (const v of [wrist, knuckles, tips]) v.x = -v.x;
+    return { wrist, knuckles, tips };
+  }
+
+  /** Keeps the hands, and the forearms, from passing through each other. */
+  private separate(left: HandTarget, right: HandTarget) {
+    const bones = (h: HandTarget) => {
+      const k = h.wrist.clone().add(h.knuckles);
+      return [{ from: h.wrist, to: k }, { from: k, to: h.wrist.clone().add(h.tips) }];
+    };
+    let hands = new THREE.Vector3();
+    for (const a of bones(left)) {
+      for (const b of bones(right)) {
+        const push = separation(a, b, 2 * HAND_RADIUS);
+        if (push.lengthSq() > hands.lengthSq()) hands = push;
+      }
+    }
+    left.wrist.sub(hands);
+    right.wrist.add(hands);
+
+    const leftElbow = solveElbow(this.shoulder, left.wrist, this.upperLen, this.foreLen, ELBOW_POLE).elbow;
+    const rightElbow = mirrorX(solveElbow(this.shoulder, mirrorX(right.wrist), this.upperLen, this.foreLen, ELBOW_POLE).elbow);
+    const arms = separation({ from: leftElbow, to: left.wrist }, { from: rightElbow, to: right.wrist }, 2 * FOREARM_RADIUS);
+    left.wrist.sub(arms);
+    right.wrist.add(arms);
+  }
+
+  /** Moves a hand forward until the wrist, palm, fingertips and forearm are clear of the body. */
+  private keepInFront(h: HandTarget, mirrored: boolean) {
+    const points = [h.wrist, h.wrist.clone().addScaledVector(h.knuckles, 0.5), h.wrist.clone().add(h.knuckles), h.wrist.clone().add(h.tips)];
+    // Probe a little behind each point so the push grows smoothly from zero at BODY_CLEARANCE out.
+    let push = Math.max(...points.map((pt) => this.body.depth(pt.clone().setZ(pt.z - BODY_CLEARANCE))));
+    // A hand reaching across the chest can clear it while its forearm cuts through. Moving the wrist
+    // forward moves a point partway to the elbow by less, so it needs a bigger push.
+    const solved = solveElbow(this.shoulder, mirrored ? mirrorX(h.wrist) : h.wrist, this.upperLen, this.foreLen, ELBOW_POLE).elbow;
+    const elbow = mirrored ? mirrorX(solved) : solved;
+    for (const toElbow of FOREARM_PROBES) {
+      const pt = h.wrist.clone().lerp(elbow, toElbow);
+      push = Math.max(push, this.body.depth(pt.setZ(pt.z - FOREARM_RADIUS)) / (1 - toElbow));
+    }
+    h.wrist.z += push;
+  }
+
+  private solveArm(target: THREE.Vector3, p: ResolvedPose): ArmPose {
     const { elbow, wrist } = solveElbow(this.shoulder, target, this.upperLen, this.foreLen, ELBOW_POLE);
     const upperDir = elbow.clone().sub(this.shoulder).normalize();
     const foreDir = wrist.clone().sub(elbow).normalize();
@@ -248,6 +369,20 @@ export class VrmAvatar {
     set("LowerArm", a.lower);
     set("Hand", a.hand);
     for (const [k, q] of a.fingers) set(k, q);
+  }
+}
+
+const mirrorX = (v: THREE.Vector3) => new THREE.Vector3(-v.x, v.y, v.z);
+
+/** Every vertex of the avatar's meshes, in model space, as currently posed. */
+function* meshPoints(root: THREE.Object3D): Generator<THREE.Vector3> {
+  const meshes: THREE.Mesh[] = [];
+  root.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh) meshes.push(o as THREE.Mesh);
+  });
+  for (const m of meshes) {
+    const n = m.geometry.getAttribute("position").count;
+    for (let i = 0; i < n; i++) yield m.localToWorld(m.getVertexPosition(i, new THREE.Vector3()));
   }
 }
 
