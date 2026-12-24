@@ -46,10 +46,13 @@ recorded clips of a real signer back to back, one per gloss. Every sign is exact
 Put clips and a `manifest.json` in `web/public/signs/` (format and recording tips in
 [`web/public/signs/README.md`](web/public/signs/README.md)). The mode is disabled until a manifest exists.
 Unknown words are fingerspelled from letter clips if provided, otherwise shown as a text card.
-The translator's vocabulary includes every gloss in the manifest. Set `SIGNER_VIDEO_ONLY=1` to offer the model
-only glosses that have a clip (and tell it to rephrase into them), so less gets fingerspelled; names and numbers
-still are. It falls back to the full vocabulary if no manifest exists, and the eval honours the same setting, so
-compare against baselines only with it off. To try the player before real footage
+By default the translator's vocabulary is only what the avatar can sign (the hand-authored lexicon plus signs
+extracted from videos, including `avatar-signs.local.json`), because a manifest can hold thousands of clips and
+a prompt that long is slow, hits Azure token limits and lets the model pick words the avatar cannot sign. For
+Signer videos mode set `INCLUDE_VIDEO_VOCAB=1` to add every manifest gloss, or `SIGNER_VIDEO_ONLY=1` to offer only
+glosses that have a clip (and tell the model to rephrase into them), so less gets fingerspelled; names and
+numbers still are. The strict mode falls back to the default vocabulary if no manifest exists, and the eval
+honours the same settings, so compare against baselines only with both off. To try the player before real footage
 exists, `python tools/make_demo_clips.py` generates labelled placeholder clips (needs `ffmpeg`).
 
 ## Teaching the 3D avatar from signer videos
@@ -141,7 +144,8 @@ The Python service reads the same `server/.env` (a `translator/.env` takes prece
 | `TRANSCRIBE_LANGUAGE` | optional ISO code, e.g. `en` or `sw` |
 | `TRANSLATOR_URL` | Python translator, e.g. `http://127.0.0.1:8000`. Empty = word-rule translator only |
 | `LEXICON_PATH` | optional; sign lexicon the Python service reads its vocabulary from (default `web/src/lexicon.ts`) |
-| `AVATAR_SIGNS_PATH` | optional; avatar signs extracted from signer videos, added to the vocabulary (default `web/public/avatar-signs.json`) |
+| `AVATAR_SIGNS_PATH` | optional; avatar signs extracted from signer videos, added to the vocabulary (default `web/public/avatar-signs.json`); `AVATAR_SIGNS_LOCAL_PATH` does the same for the git-ignored `web/public/signs/avatar-signs.local.json` |
+| `INCLUDE_VIDEO_VOCAB` | optional; `1` also adds every `manifest.json` gloss to the vocabulary (for Signer videos mode; off by default so a big manifest does not bloat the prompt) |
 | `SIGNER_VIDEO_ONLY` | optional; `1` limits the translator's vocabulary to glosses with a signer video clip (see Signer videos mode) |
 | `SITE_PASSWORD` | optional; puts the whole site behind a browser password prompt (any username). `/api/health` stays open for hosting health checks. Use it for shared staging links so others can't spend your Azure credits |
 
