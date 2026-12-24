@@ -61,6 +61,9 @@ def test_build_messages_layout():
 def _no_captured_signs(tmp_path, monkeypatch):
     """Keep vocabulary tests independent of a real web/public/avatar-signs.json."""
     monkeypatch.setenv("AVATAR_SIGNS_PATH", str(tmp_path / "no-avatar-signs.json"))
+    monkeypatch.setenv("AVATAR_SIGNS_LOCAL_PATH", str(tmp_path / "no-avatar-signs.local.json"))
+    monkeypatch.delenv("INCLUDE_VIDEO_VOCAB", raising=False)
+    monkeypatch.delenv("SIGNER_VIDEO_ONLY", raising=False)
 
 
 def test_vocabulary_comes_from_the_lexicon():
@@ -79,7 +82,8 @@ def test_vocabulary_includes_signer_video_glosses(tmp_path):
     lexicon.write_text('{ gloss: "HELLO", duration: 1 }, { gloss: "NOT", duration: 1 }', encoding="utf-8")
     manifest = tmp_path / "manifest.json"
     manifest.write_text('{"clips": {"not": {"src": "n.mp4"}, "WHO": {"src": "w.mp4"}}, "letters": {"A": {"src": "a.mp4"}}}', encoding="utf-8")
-    assert load_vocabulary(lexicon, manifest) == ["HELLO", "NOT", "WHO"]
+    assert load_vocabulary(lexicon, manifest, include_video=True) == ["HELLO", "NOT", "WHO"]
+    assert load_vocabulary(lexicon, manifest) == ["HELLO", "NOT"]  # manifest glosses are opt-in
 
 
 def test_vocabulary_includes_captured_avatar_signs(tmp_path):
@@ -113,7 +117,19 @@ def _vocab_files(tmp_path, manifest_content='{"clips": {"WHO": {"src": "w.mp4"},
 def test_video_only_vocabulary_drops_avatar_only_glosses(tmp_path):
     lexicon, manifest = _vocab_files(tmp_path)
     assert resolve_vocabulary(lexicon, manifest, video_only=True) == (["NOT", "WHO"], True)
-    assert resolve_vocabulary(lexicon, manifest, video_only=False) == (["HELLO", "NOT", "WHO"], False)
+    assert resolve_vocabulary(lexicon, manifest, video_only=False) == (["HELLO", "NOT"], False)
+    assert resolve_vocabulary(lexicon, manifest, video_only=False, include_video=True) == (["HELLO", "NOT", "WHO"], False)
+
+
+def test_default_vocabulary_ignores_a_huge_manifest_but_reads_local_avatar_signs(tmp_path, monkeypatch):
+    lexicon, manifest = _vocab_files(tmp_path)
+    manifest.write_text(json.dumps({"clips": {f"WORD{i}": {"src": "x.mp4"} for i in range(4000)}}), encoding="utf-8")
+    local = tmp_path / "local.json"
+    local.write_text('{"signs": [{"gloss": "WELCOME", "duration": 1, "keyframes": []}]}', encoding="utf-8")
+    monkeypatch.setenv("AVATAR_SIGNS_LOCAL_PATH", str(local))
+    assert load_vocabulary(lexicon, manifest) == ["HELLO", "NOT", "WELCOME"]
+    monkeypatch.setenv("INCLUDE_VIDEO_VOCAB", "1")
+    assert len(load_vocabulary(lexicon, manifest)) == 4003
 
 
 def test_video_only_without_manifest_falls_back_to_everything(tmp_path):
