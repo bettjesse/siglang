@@ -173,6 +173,7 @@ If `TRANSLATOR_URL` is empty, or the service is down or errors, the Go server us
 | `web/src/clipcache.ts` | Downloads clips ahead of time (the whole manifest when Signer videos is selected, and each plan as it arrives) and serves them as blob URLs, so the first clip starts without a network wait; unit tested |
 | `web/public/signs/` | Signer clips + `manifest.json` (git-ignored; see its README and `manifest.example.json`) |
 | `tools/make_demo_clips.py` | Generates labelled placeholder clips for testing the player |
+| `tools/labels_to_manifest.py` | Drafts `manifest.json` from a dictionary `labels.json` (keys like `A-LOT`, default among numbered variants, digit aliases for number words) and reports which eval-case glosses still have no clip; unit tested in `tools/tests/` |
 | `tools/extract_avatar_signs.py`, `avatar_pose.py` | Signer videos → avatar signs (`web/public/avatar-signs.json`) with MediaPipe; the landmark → sign-data maths is in `avatar_pose.py` (unit tested in `tools/tests/`) |
 | `web/src/capturedsigns.ts` | Validates `avatar-signs.json`; `main.ts` registers its signs with `registerSigns()` |
 | `web/src/livechunk.ts` | Decides how many words of a phrase still being spoken can be translated now, without cutting a multi-word sign ("thank you") in half; unit tested |
